@@ -1,0 +1,66 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiMvvmContactsApp.Views.ContactDetailsPage"
+             Title="Contact Details">
+    <ScrollView>
+        <Grid Padding="24" RowSpacing="14" BackgroundColor="#F5F3FF">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0"
+                   Text="Contact Details"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937" />
+
+            <Border Grid.Row="1" Padding="16" StrokeShape="RoundRectangle 18" BackgroundColor="White">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Name" FontAttributes="Bold" />
+                    <Entry Text="{Binding SelectedContact.Name}" IsEnabled="{Binding IsEditing}" />
+
+                    <Label Text="Email" FontAttributes="Bold" />
+                    <Entry Text="{Binding SelectedContact.Email}" Keyboard="Email" IsEnabled="{Binding IsEditing}" />
+
+                    <Label Text="Phone Number" FontAttributes="Bold" />
+                    <Entry Text="{Binding SelectedContact.Phone}" Keyboard="Telephone" IsEnabled="{Binding IsEditing}" />
+
+                    <Label Text="Description" FontAttributes="Bold" />
+                    <Editor Text="{Binding SelectedContact.Description}" AutoSize="TextChanges" HeightRequest="120" IsEnabled="{Binding IsEditing}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <HorizontalStackLayout Grid.Row="2" Spacing="10">
+                <Button Text="Edit"
+                        Command="{Binding EditContactCommand}"
+                        BackgroundColor="#7C3AED"
+                        TextColor="White"
+                        CornerRadius="14"
+                        WidthRequest="110" />
+                <Button Text="Save Changes"
+                        Command="{Binding SaveChangesCommand}"
+                        BackgroundColor="#059669"
+                        TextColor="White"
+                        CornerRadius="14"
+                        WidthRequest="150" />
+            </HorizontalStackLayout>
+
+            <Button Grid.Row="3"
+                    Text="Back to Contacts"
+                    Command="{Binding BackToContactsCommand}"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="14" />
+
+            <Label Grid.Row="4"
+                   Text="{Binding StatusMessage}"
+                   TextColor="#374151"
+                   FontAttributes="Bold" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,58 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiMvvmContactsApp.Views.AddContactPage"
+             Title="Add Contact">
+    <ScrollView>
+        <Grid Padding="24" RowSpacing="14" BackgroundColor="#F5F3FF">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0"
+                   Text="Create a New Contact"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937" />
+
+            <Border Grid.Row="1" Padding="16" StrokeShape="RoundRectangle 18" BackgroundColor="White">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Name" FontAttributes="Bold" />
+                    <Entry Placeholder="Enter name" Text="{Binding Name}" />
+
+                    <Label Text="Email" FontAttributes="Bold" />
+                    <Entry Placeholder="Enter email" Keyboard="Email" Text="{Binding Email}" />
+
+                    <Label Text="Phone Number" FontAttributes="Bold" />
+                    <Entry Placeholder="Enter phone number" Keyboard="Telephone" Text="{Binding Phone}" />
+
+                    <Label Text="Description" FontAttributes="Bold" />
+                    <Editor Placeholder="Enter description" AutoSize="TextChanges" HeightRequest="100" Text="{Binding Description}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Grid.Row="2"
+                    Text="Save Contact"
+                    Command="{Binding SaveContactCommand}"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="14" />
+
+            <Button Grid.Row="3"
+                    Text="View Contacts"
+                    Command="{Binding GoToAddContactCommand}"
+                    IsVisible="False" />
+
+            <Label Grid.Row="4"
+                   Text="{Binding StatusMessage}"
+                   TextColor="Red"
+                   FontAttributes="Bold" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

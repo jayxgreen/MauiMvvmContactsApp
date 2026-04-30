@@ -1,0 +1,60 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiMvvmContactsApp.Views.ContactsPage"
+             Title="Contacts">
+    <Grid Padding="20" RowSpacing="12" BackgroundColor="#F5F3FF">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0"
+               Text="Saved Contacts"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="#1F2937" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Contacts}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnContactSelected">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="30" Spacing="10">
+                    <Label Text="No contacts yet." FontSize="20" HorizontalOptions="Center" />
+                    <Label Text="Tap Add Another Contact to create one." HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="14" Margin="0,6" StrokeShape="RoundRectangle 16" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Name}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#111827" />
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding Email}"
+                                   FontSize="14"
+                                   TextColor="#4B5563" />
+                            <Label Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                                   Text="›"
+                                   FontSize="34"
+                                   VerticalOptions="Center"
+                                   TextColor="#512BD4" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2"
+                Text="Add Another Contact"
+                Command="{Binding GoToAddContactCommand}"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="14" />
+    </Grid>
+</ContentPage>
